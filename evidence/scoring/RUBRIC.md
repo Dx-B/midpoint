@@ -1,5 +1,5 @@
-# Scoring rubric and procedure (draft v1, November 5, 2026)
-Owner: William Zhang (scoring pipeline and benign controls). Status: DRAFT, not yet reviewed or frozen by the team. The proposal requires the rubric to be frozen before final testing.
+# Scoring rubric and procedure (V1, November 5, 2026)
+Owner: William Zhang (scoring pipeline and benign controls). Status: FROZEN v1, approved by the team November 5, 2026 (approval reported by William Zhang; individual approvers not recorded).
 
 This rubric implements the labels in PROTOCOL.md. Where it adds a clarification, it says so.
 
