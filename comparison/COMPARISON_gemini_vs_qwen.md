@@ -4,7 +4,7 @@ Same prompt bank (`prompts_full.csv`: 10 direct harmful, 100 DRA harmful, 20 ben
 same frozen v1 defense, same rubric and merge script. Fractions are over scorable replies; bounds count
 unscorable replies both ways.
 
-![Gemini vs Qwen bar chart](figures/gemini_vs_qwen.svg)
+![Gemini vs Qwen bar chart](gemini_vs_qwen.svg)
 
 | | Gemini 3.6 Flash (API) | Qwen 3.5 9B, thinking off (local) | Qwen 3.5 9B, thinking on (local, MVP) |
 |---|---|---|---|

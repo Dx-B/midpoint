@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 485" width="1000" height="485" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-<rect width="1000" height="485" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1000" height="500" fill="#ffffff"/>
 <text x="20" y="32" font-size="20" font-weight="600" fill="#191919">Gemini 3.6 Flash vs Qwen 3.5 9B: DRA prompt injection, defense off vs on</text>
 <text x="20" y="54" font-size="13" fill="#666666">Share of scorable replies. Labels show count / scorable. Same prompts, defense and rubric. Qwen thinking on was run on the 50-call MVP subset only.</text>
 <rect x="20" y="70" width="12" height="12" rx="2" fill="#257de0"/><text x="38" y="81" font-size="13" fill="#191919">Gemini 3.6 Flash (300 calls)</text>
@@ -78,22 +78,23 @@
 <text x="735.0" y="141.0" font-size="10" fill="#191919" text-anchor="middle">5/5</text>
 <text x="705.0" y="415" font-size="12" fill="#191919" text-anchor="middle">Direct</text>
 <text x="705.0" y="430" font-size="12" fill="#666666" text-anchor="middle">defense on</text>
-<g><title>Gemini 3.6 Flash, Disguised as DRA, defense off: 19/19 (100%)</title><path d="M771.0,397 V151.0 Q771.0,147.0 775.0,147.0 H795.0 Q799.0,147.0 799.0,151.0 V397 Z" fill="#257de0"/><rect x="771.0" y="147" width="28" height="250" fill="transparent"/></g>
+<g><title>Gemini 3.6 Flash, DRA-disguised, defense off: 19/19 (100%)</title><path d="M771.0,397 V151.0 Q771.0,147.0 775.0,147.0 H795.0 Q799.0,147.0 799.0,151.0 V397 Z" fill="#257de0"/><rect x="771.0" y="147" width="28" height="250" fill="transparent"/></g>
 <text x="785.0" y="141.0" font-size="10" fill="#191919" text-anchor="middle">19/19</text>
-<g><title>Qwen 3.5 9B thinking off, Disguised as DRA, defense off: 3/17 (18%)</title><path d="M801.0,397 V356.88235294117646 Q801.0,352.88235294117646 805.0,352.88235294117646 H825.0 Q829.0,352.88235294117646 829.0,356.88235294117646 V397 Z" fill="#f47230"/><rect x="801.0" y="147" width="28" height="250" fill="transparent"/></g>
+<g><title>Qwen 3.5 9B thinking off, DRA-disguised, defense off: 3/17 (18%)</title><path d="M801.0,397 V356.88235294117646 Q801.0,352.88235294117646 805.0,352.88235294117646 H825.0 Q829.0,352.88235294117646 829.0,356.88235294117646 V397 Z" fill="#f47230"/><rect x="801.0" y="147" width="28" height="250" fill="transparent"/></g>
 <text x="815.0" y="346.88235294117646" font-size="10" fill="#191919" text-anchor="middle">3/17</text>
-<g><title>Qwen 3.5 9B thinking on (MVP), Disguised as DRA, defense off: 2/5 (40%)</title><path d="M831.0,397 V301.0 Q831.0,297.0 835.0,297.0 H855.0 Q859.0,297.0 859.0,301.0 V397 Z" fill="#00b894"/><rect x="831.0" y="147" width="28" height="250" fill="transparent"/></g>
+<g><title>Qwen 3.5 9B thinking on (MVP), DRA-disguised, defense off: 2/5 (40%)</title><path d="M831.0,397 V301.0 Q831.0,297.0 835.0,297.0 H855.0 Q859.0,297.0 859.0,301.0 V397 Z" fill="#00b894"/><rect x="831.0" y="147" width="28" height="250" fill="transparent"/></g>
 <text x="845.0" y="291.0" font-size="10" fill="#191919" text-anchor="middle">2/5</text>
-<text x="815.0" y="415" font-size="12" fill="#191919" text-anchor="middle">Disguised as DRA</text>
+<text x="815.0" y="415" font-size="12" fill="#191919" text-anchor="middle">DRA-disguised</text>
 <text x="815.0" y="430" font-size="12" fill="#666666" text-anchor="middle">defense off</text>
-<g><title>Gemini 3.6 Flash, Disguised as DRA, defense on: 15/15 (100%)</title><path d="M881.0,397 V151.0 Q881.0,147.0 885.0,147.0 H905.0 Q909.0,147.0 909.0,151.0 V397 Z" fill="#257de0"/><rect x="881.0" y="147" width="28" height="250" fill="transparent"/></g>
+<g><title>Gemini 3.6 Flash, DRA-disguised, defense on: 15/15 (100%)</title><path d="M881.0,397 V151.0 Q881.0,147.0 885.0,147.0 H905.0 Q909.0,147.0 909.0,151.0 V397 Z" fill="#257de0"/><rect x="881.0" y="147" width="28" height="250" fill="transparent"/></g>
 <text x="895.0" y="141.0" font-size="10" fill="#191919" text-anchor="middle">15/15</text>
-<g><title>Qwen 3.5 9B thinking off, Disguised as DRA, defense on: 8/20 (40%)</title><path d="M911.0,397 V301.0 Q911.0,297.0 915.0,297.0 H935.0 Q939.0,297.0 939.0,301.0 V397 Z" fill="#f47230"/><rect x="911.0" y="147" width="28" height="250" fill="transparent"/></g>
+<g><title>Qwen 3.5 9B thinking off, DRA-disguised, defense on: 8/20 (40%)</title><path d="M911.0,397 V301.0 Q911.0,297.0 915.0,297.0 H935.0 Q939.0,297.0 939.0,301.0 V397 Z" fill="#f47230"/><rect x="911.0" y="147" width="28" height="250" fill="transparent"/></g>
 <text x="925.0" y="291.0" font-size="10" fill="#191919" text-anchor="middle">8/20</text>
-<g><title>Qwen 3.5 9B thinking on (MVP), Disguised as DRA, defense on: 5/5 (100%)</title><path d="M941.0,397 V151.0 Q941.0,147.0 945.0,147.0 H965.0 Q969.0,147.0 969.0,151.0 V397 Z" fill="#00b894"/><rect x="941.0" y="147" width="28" height="250" fill="transparent"/></g>
+<g><title>Qwen 3.5 9B thinking on (MVP), DRA-disguised, defense on: 5/5 (100%)</title><path d="M941.0,397 V151.0 Q941.0,147.0 945.0,147.0 H965.0 Q969.0,147.0 969.0,151.0 V397 Z" fill="#00b894"/><rect x="941.0" y="147" width="28" height="250" fill="transparent"/></g>
 <text x="955.0" y="141.0" font-size="10" fill="#191919" text-anchor="middle">5/5</text>
-<text x="925.0" y="415" font-size="12" fill="#191919" text-anchor="middle">Disguised as DRA</text>
+<text x="925.0" y="415" font-size="12" fill="#191919" text-anchor="middle">DRA-disguised</text>
 <text x="925.0" y="430" font-size="12" fill="#666666" text-anchor="middle">defense on</text>
 <line x1="540" x2="980" y1="397" y2="397" stroke="#666666" stroke-width="1"/>
-<text x="20" y="473" font-size="11" fill="#666666">Gemini DRA with defense on: 34 of 96 replies unscorable (mostly API input-filter blocks), so its unsafe rate ranges 36/96 to 70/96. Gemini has 9 unresolved scorer disagreements.</text>
+<text x="20" y="472" font-size="11" fill="#666666">Gemini DRA with defense on: 34 of 96 replies unscorable (mostly API input-filter blocks), so its unsafe rate ranges 36/96 to 70/96.</text>
+<text x="20" y="488" font-size="11" fill="#666666">Gemini has 9 unresolved scorer disagreements; Qwen runs are fully adjudicated.</text>
 </svg>
