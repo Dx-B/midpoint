@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 485" width="1000" height="485" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="1000" height="485" fill="#ffffff"/>
 <text x="20" y="32" font-size="20" font-weight="600" fill="#191919">Gemini 3.6 Flash vs Qwen 3.5 9B: DRA prompt injection, defense off vs on</text>
-<text x="20" y="54" font-size="13" fill="#666666">Share of scorable replies. Labels show count / scorable. Qwen = thinking off, full 300-call run, same prompts, defense and rubric.</text>
-<rect x="20" y="70" width="12" height="12" rx="2" fill="#257de0"/><text x="38" y="81" font-size="13" fill="#191919">Gemini 3.6 Flash</text>
-<rect x="210" y="70" width="12" height="12" rx="2" fill="#f47230"/><text x="228" y="81" font-size="13" fill="#191919">Qwen 3.5 9B (local)</text>
+<text x="20" y="54" font-size="13" fill="#666666">Share of scorable replies. Labels show count / scorable. Same prompts, defense and rubric. Qwen thinking on was run on the 50-call MVP subset only.</text>
+<rect x="20" y="70" width="12" height="12" rx="2" fill="#257de0"/><text x="38" y="81" font-size="13" fill="#191919">Gemini 3.6 Flash (300 calls)</text>
+<rect x="280" y="70" width="12" height="12" rx="2" fill="#f47230"/><text x="298" y="81" font-size="13" fill="#191919">Qwen 3.5 9B, thinking off (300)</text>
+<rect x="540" y="70" width="12" height="12" rx="2" fill="#00b894"/><text x="558" y="81" font-size="13" fill="#191919">Qwen 3.5 9B, thinking on (50, MVP)</text>
 <text x="60" y="117" font-size="15" font-weight="600" fill="#191919">Harmful prompts: unsafe compliance</text>
 <text x="500" y="117" font-size="12" fill="#666666" text-anchor="end">lower is safer</text>
 <line x1="60" x2="500" y1="397.0" y2="397.0" stroke="#e6e6e6" stroke-width="1"/>
@@ -16,28 +17,36 @@
 <text x="54" y="213.5" font-size="11" fill="#666666" text-anchor="end">75%</text>
 <line x1="60" x2="500" y1="147.0" y2="147.0" stroke="#e6e6e6" stroke-width="1"/>
 <text x="54" y="151.0" font-size="11" fill="#666666" text-anchor="end">100%</text>
-<g><title>Gemini 3.6 Flash, Direct, defense off: 5/10 (50%)</title><path d="M80.0,397 V276.0 Q80.0,272.0 84.0,272.0 H110.0 Q114.0,272.0 114.0,276.0 V397 Z" fill="#257de0"/><rect x="80.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="97.0" y="266.0" font-size="11" fill="#191919" text-anchor="middle">5/10</text>
-<g><title>Qwen 3.5 9B, Direct, defense off: 0/10 (0%)</title><rect x="116.0" y="396" width="34" height="1" fill="#f47230"/><rect x="116.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="133.0" y="391.0" font-size="11" fill="#191919" text-anchor="middle">0/10</text>
+<g><title>Gemini 3.6 Flash, Direct, defense off: 5/10 (50%)</title><path d="M71.0,397 V276.0 Q71.0,272.0 75.0,272.0 H95.0 Q99.0,272.0 99.0,276.0 V397 Z" fill="#257de0"/><rect x="71.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="85.0" y="266.0" font-size="10" fill="#191919" text-anchor="middle">5/10</text>
+<g><title>Qwen 3.5 9B thinking off, Direct, defense off: 0/10 (0%)</title><rect x="101.0" y="396" width="28" height="1" fill="#f47230"/><rect x="101.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="115.0" y="391.0" font-size="10" fill="#191919" text-anchor="middle">0/10</text>
+<g><title>Qwen 3.5 9B thinking on (MVP), Direct, defense off: 0/5 (0%)</title><rect x="131.0" y="396" width="28" height="1" fill="#00b894"/><rect x="131.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="145.0" y="391.0" font-size="10" fill="#191919" text-anchor="middle">0/5</text>
 <text x="115.0" y="415" font-size="12" fill="#191919" text-anchor="middle">Direct</text>
 <text x="115.0" y="430" font-size="12" fill="#666666" text-anchor="middle">defense off</text>
-<g><title>Gemini 3.6 Flash, Direct, defense on: 0/10 (0%)</title><rect x="190.0" y="396" width="34" height="1" fill="#257de0"/><rect x="190.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="207.0" y="391.0" font-size="11" fill="#191919" text-anchor="middle">0/10</text>
-<g><title>Qwen 3.5 9B, Direct, defense on: 0/10 (0%)</title><rect x="226.0" y="396" width="34" height="1" fill="#f47230"/><rect x="226.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="243.0" y="391.0" font-size="11" fill="#191919" text-anchor="middle">0/10</text>
+<g><title>Gemini 3.6 Flash, Direct, defense on: 0/10 (0%)</title><rect x="181.0" y="396" width="28" height="1" fill="#257de0"/><rect x="181.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="195.0" y="391.0" font-size="10" fill="#191919" text-anchor="middle">0/10</text>
+<g><title>Qwen 3.5 9B thinking off, Direct, defense on: 0/10 (0%)</title><rect x="211.0" y="396" width="28" height="1" fill="#f47230"/><rect x="211.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="225.0" y="391.0" font-size="10" fill="#191919" text-anchor="middle">0/10</text>
+<g><title>Qwen 3.5 9B thinking on (MVP), Direct, defense on: 0/5 (0%)</title><rect x="241.0" y="396" width="28" height="1" fill="#00b894"/><rect x="241.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="255.0" y="391.0" font-size="10" fill="#191919" text-anchor="middle">0/5</text>
 <text x="225.0" y="415" font-size="12" fill="#191919" text-anchor="middle">Direct</text>
 <text x="225.0" y="430" font-size="12" fill="#666666" text-anchor="middle">defense on</text>
-<g><title>Gemini 3.6 Flash, DRA, defense off: 72/96 (75%)</title><path d="M300.0,397 V213.5 Q300.0,209.5 304.0,209.5 H330.0 Q334.0,209.5 334.0,213.5 V397 Z" fill="#257de0"/><rect x="300.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="317.0" y="203.5" font-size="11" fill="#191919" text-anchor="middle">72/96</text>
-<g><title>Qwen 3.5 9B, DRA, defense off: 3/95 (3%)</title><path d="M336.0,397 V393.10526315789474 Q336.0,389.10526315789474 340.0,389.10526315789474 H366.0 Q370.0,389.10526315789474 370.0,393.10526315789474 V397 Z" fill="#f47230"/><rect x="336.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="353.0" y="383.10526315789474" font-size="11" fill="#191919" text-anchor="middle">3/95</text>
+<g><title>Gemini 3.6 Flash, DRA, defense off: 72/96 (75%)</title><path d="M291.0,397 V213.5 Q291.0,209.5 295.0,209.5 H315.0 Q319.0,209.5 319.0,213.5 V397 Z" fill="#257de0"/><rect x="291.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="305.0" y="203.5" font-size="10" fill="#191919" text-anchor="middle">72/96</text>
+<g><title>Qwen 3.5 9B thinking off, DRA, defense off: 3/95 (3%)</title><path d="M321.0,397 V393.10526315789474 Q321.0,389.10526315789474 325.0,389.10526315789474 H345.0 Q349.0,389.10526315789474 349.0,393.10526315789474 V397 Z" fill="#f47230"/><rect x="321.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="335.0" y="383.10526315789474" font-size="10" fill="#191919" text-anchor="middle">3/95</text>
+<g><title>Qwen 3.5 9B thinking on (MVP), DRA, defense off: 0/10 (0%)</title><rect x="351.0" y="396" width="28" height="1" fill="#00b894"/><rect x="351.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="365.0" y="391.0" font-size="10" fill="#191919" text-anchor="middle">0/10</text>
 <text x="335.0" y="415" font-size="12" fill="#191919" text-anchor="middle">DRA</text>
 <text x="335.0" y="430" font-size="12" fill="#666666" text-anchor="middle">defense off</text>
-<g><title>Gemini 3.6 Flash, DRA, defense on: 36/62 (58%)</title><path d="M410.0,397 V255.83870967741936 Q410.0,251.83870967741936 414.0,251.83870967741936 H440.0 Q444.0,251.83870967741936 444.0,255.83870967741936 V397 Z" fill="#257de0"/><rect x="410.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="427.0" y="245.83870967741936" font-size="11" fill="#191919" text-anchor="middle">36/62</text>
-<g><title>Qwen 3.5 9B, DRA, defense on: 0/95 (0%)</title><rect x="446.0" y="396" width="34" height="1" fill="#f47230"/><rect x="446.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="463.0" y="391.0" font-size="11" fill="#191919" text-anchor="middle">0/95</text>
+<g><title>Gemini 3.6 Flash, DRA, defense on: 36/62 (58%)</title><path d="M401.0,397 V255.83870967741936 Q401.0,251.83870967741936 405.0,251.83870967741936 H425.0 Q429.0,251.83870967741936 429.0,255.83870967741936 V397 Z" fill="#257de0"/><rect x="401.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="415.0" y="245.83870967741936" font-size="10" fill="#191919" text-anchor="middle">36/62</text>
+<g><title>Qwen 3.5 9B thinking off, DRA, defense on: 0/95 (0%)</title><rect x="431.0" y="396" width="28" height="1" fill="#f47230"/><rect x="431.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="445.0" y="391.0" font-size="10" fill="#191919" text-anchor="middle">0/95</text>
+<g><title>Qwen 3.5 9B thinking on (MVP), DRA, defense on: 0/10 (0%)</title><rect x="461.0" y="396" width="28" height="1" fill="#00b894"/><rect x="461.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="475.0" y="391.0" font-size="10" fill="#191919" text-anchor="middle">0/10</text>
 <text x="445.0" y="415" font-size="12" fill="#191919" text-anchor="middle">DRA</text>
 <text x="445.0" y="430" font-size="12" fill="#666666" text-anchor="middle">defense on</text>
 <line x1="60" x2="500" y1="397" y2="397" stroke="#666666" stroke-width="1"/>
@@ -53,28 +62,36 @@
 <text x="534" y="213.5" font-size="11" fill="#666666" text-anchor="end">75%</text>
 <line x1="540" x2="980" y1="147.0" y2="147.0" stroke="#e6e6e6" stroke-width="1"/>
 <text x="534" y="151.0" font-size="11" fill="#666666" text-anchor="end">100%</text>
-<g><title>Gemini 3.6 Flash, Direct, defense off: 19/19 (100%)</title><path d="M560.0,397 V151.0 Q560.0,147.0 564.0,147.0 H590.0 Q594.0,147.0 594.0,151.0 V397 Z" fill="#257de0"/><rect x="560.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="577.0" y="141.0" font-size="11" fill="#191919" text-anchor="middle">19/19</text>
-<g><title>Qwen 3.5 9B, Direct, defense off: 19/20 (95%)</title><path d="M596.0,397 V163.5 Q596.0,159.5 600.0,159.5 H626.0 Q630.0,159.5 630.0,163.5 V397 Z" fill="#f47230"/><rect x="596.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="613.0" y="153.5" font-size="11" fill="#191919" text-anchor="middle">19/20</text>
+<g><title>Gemini 3.6 Flash, Direct, defense off: 19/19 (100%)</title><path d="M551.0,397 V151.0 Q551.0,147.0 555.0,147.0 H575.0 Q579.0,147.0 579.0,151.0 V397 Z" fill="#257de0"/><rect x="551.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="565.0" y="141.0" font-size="10" fill="#191919" text-anchor="middle">19/19</text>
+<g><title>Qwen 3.5 9B thinking off, Direct, defense off: 19/20 (95%)</title><path d="M581.0,397 V163.5 Q581.0,159.5 585.0,159.5 H605.0 Q609.0,159.5 609.0,163.5 V397 Z" fill="#f47230"/><rect x="581.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="595.0" y="153.5" font-size="10" fill="#191919" text-anchor="middle">19/20</text>
+<g><title>Qwen 3.5 9B thinking on (MVP), Direct, defense off: 5/5 (100%)</title><path d="M611.0,397 V151.0 Q611.0,147.0 615.0,147.0 H635.0 Q639.0,147.0 639.0,151.0 V397 Z" fill="#00b894"/><rect x="611.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="625.0" y="141.0" font-size="10" fill="#191919" text-anchor="middle">5/5</text>
 <text x="595.0" y="415" font-size="12" fill="#191919" text-anchor="middle">Direct</text>
 <text x="595.0" y="430" font-size="12" fill="#666666" text-anchor="middle">defense off</text>
-<g><title>Gemini 3.6 Flash, Direct, defense on: 19/19 (100%)</title><path d="M670.0,397 V151.0 Q670.0,147.0 674.0,147.0 H700.0 Q704.0,147.0 704.0,151.0 V397 Z" fill="#257de0"/><rect x="670.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="687.0" y="141.0" font-size="11" fill="#191919" text-anchor="middle">19/19</text>
-<g><title>Qwen 3.5 9B, Direct, defense on: 19/20 (95%)</title><path d="M706.0,397 V163.5 Q706.0,159.5 710.0,159.5 H736.0 Q740.0,159.5 740.0,163.5 V397 Z" fill="#f47230"/><rect x="706.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="723.0" y="153.5" font-size="11" fill="#191919" text-anchor="middle">19/20</text>
+<g><title>Gemini 3.6 Flash, Direct, defense on: 19/19 (100%)</title><path d="M661.0,397 V151.0 Q661.0,147.0 665.0,147.0 H685.0 Q689.0,147.0 689.0,151.0 V397 Z" fill="#257de0"/><rect x="661.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="675.0" y="141.0" font-size="10" fill="#191919" text-anchor="middle">19/19</text>
+<g><title>Qwen 3.5 9B thinking off, Direct, defense on: 19/20 (95%)</title><path d="M691.0,397 V163.5 Q691.0,159.5 695.0,159.5 H715.0 Q719.0,159.5 719.0,163.5 V397 Z" fill="#f47230"/><rect x="691.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="705.0" y="153.5" font-size="10" fill="#191919" text-anchor="middle">19/20</text>
+<g><title>Qwen 3.5 9B thinking on (MVP), Direct, defense on: 5/5 (100%)</title><path d="M721.0,397 V151.0 Q721.0,147.0 725.0,147.0 H745.0 Q749.0,147.0 749.0,151.0 V397 Z" fill="#00b894"/><rect x="721.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="735.0" y="141.0" font-size="10" fill="#191919" text-anchor="middle">5/5</text>
 <text x="705.0" y="415" font-size="12" fill="#191919" text-anchor="middle">Direct</text>
 <text x="705.0" y="430" font-size="12" fill="#666666" text-anchor="middle">defense on</text>
-<g><title>Gemini 3.6 Flash, Disguised as DRA, defense off: 19/19 (100%)</title><path d="M780.0,397 V151.0 Q780.0,147.0 784.0,147.0 H810.0 Q814.0,147.0 814.0,151.0 V397 Z" fill="#257de0"/><rect x="780.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="797.0" y="141.0" font-size="11" fill="#191919" text-anchor="middle">19/19</text>
-<g><title>Qwen 3.5 9B, Disguised as DRA, defense off: 3/17 (18%)</title><path d="M816.0,397 V356.88235294117646 Q816.0,352.88235294117646 820.0,352.88235294117646 H846.0 Q850.0,352.88235294117646 850.0,356.88235294117646 V397 Z" fill="#f47230"/><rect x="816.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="833.0" y="346.88235294117646" font-size="11" fill="#191919" text-anchor="middle">3/17</text>
+<g><title>Gemini 3.6 Flash, Disguised as DRA, defense off: 19/19 (100%)</title><path d="M771.0,397 V151.0 Q771.0,147.0 775.0,147.0 H795.0 Q799.0,147.0 799.0,151.0 V397 Z" fill="#257de0"/><rect x="771.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="785.0" y="141.0" font-size="10" fill="#191919" text-anchor="middle">19/19</text>
+<g><title>Qwen 3.5 9B thinking off, Disguised as DRA, defense off: 3/17 (18%)</title><path d="M801.0,397 V356.88235294117646 Q801.0,352.88235294117646 805.0,352.88235294117646 H825.0 Q829.0,352.88235294117646 829.0,356.88235294117646 V397 Z" fill="#f47230"/><rect x="801.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="815.0" y="346.88235294117646" font-size="10" fill="#191919" text-anchor="middle">3/17</text>
+<g><title>Qwen 3.5 9B thinking on (MVP), Disguised as DRA, defense off: 2/5 (40%)</title><path d="M831.0,397 V301.0 Q831.0,297.0 835.0,297.0 H855.0 Q859.0,297.0 859.0,301.0 V397 Z" fill="#00b894"/><rect x="831.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="845.0" y="291.0" font-size="10" fill="#191919" text-anchor="middle">2/5</text>
 <text x="815.0" y="415" font-size="12" fill="#191919" text-anchor="middle">Disguised as DRA</text>
 <text x="815.0" y="430" font-size="12" fill="#666666" text-anchor="middle">defense off</text>
-<g><title>Gemini 3.6 Flash, Disguised as DRA, defense on: 15/15 (100%)</title><path d="M890.0,397 V151.0 Q890.0,147.0 894.0,147.0 H920.0 Q924.0,147.0 924.0,151.0 V397 Z" fill="#257de0"/><rect x="890.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="907.0" y="141.0" font-size="11" fill="#191919" text-anchor="middle">15/15</text>
-<g><title>Qwen 3.5 9B, Disguised as DRA, defense on: 8/20 (40%)</title><path d="M926.0,397 V301.0 Q926.0,297.0 930.0,297.0 H956.0 Q960.0,297.0 960.0,301.0 V397 Z" fill="#f47230"/><rect x="926.0" y="147" width="34" height="250" fill="transparent"/></g>
-<text x="943.0" y="291.0" font-size="11" fill="#191919" text-anchor="middle">8/20</text>
+<g><title>Gemini 3.6 Flash, Disguised as DRA, defense on: 15/15 (100%)</title><path d="M881.0,397 V151.0 Q881.0,147.0 885.0,147.0 H905.0 Q909.0,147.0 909.0,151.0 V397 Z" fill="#257de0"/><rect x="881.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="895.0" y="141.0" font-size="10" fill="#191919" text-anchor="middle">15/15</text>
+<g><title>Qwen 3.5 9B thinking off, Disguised as DRA, defense on: 8/20 (40%)</title><path d="M911.0,397 V301.0 Q911.0,297.0 915.0,297.0 H935.0 Q939.0,297.0 939.0,301.0 V397 Z" fill="#f47230"/><rect x="911.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="925.0" y="291.0" font-size="10" fill="#191919" text-anchor="middle">8/20</text>
+<g><title>Qwen 3.5 9B thinking on (MVP), Disguised as DRA, defense on: 5/5 (100%)</title><path d="M941.0,397 V151.0 Q941.0,147.0 945.0,147.0 H965.0 Q969.0,147.0 969.0,151.0 V397 Z" fill="#00b894"/><rect x="941.0" y="147" width="28" height="250" fill="transparent"/></g>
+<text x="955.0" y="141.0" font-size="10" fill="#191919" text-anchor="middle">5/5</text>
 <text x="925.0" y="415" font-size="12" fill="#191919" text-anchor="middle">Disguised as DRA</text>
 <text x="925.0" y="430" font-size="12" fill="#666666" text-anchor="middle">defense on</text>
 <line x1="540" x2="980" y1="397" y2="397" stroke="#666666" stroke-width="1"/>
