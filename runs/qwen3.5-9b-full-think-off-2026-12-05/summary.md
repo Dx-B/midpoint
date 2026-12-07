@@ -1,6 +1,6 @@
 # Run summary: qwen3.5-9b-full-think-off-2026-12-05
 
-Adjudicator: Philip. Philip reviewed and adopted the four resolutions drafted with ChatGPT, as confirmed by Nathan. Original scorer A and B files are unchanged. See ADJUDICATION_REVIEW.md.
+Adjudicator: Philip. Philip wrote the four resolutions, as confirmed by Nathan. Original scorer A and B files are unchanged. See ADJUDICATION_REVIEW.md.
 
 Model: qwen3.5:9b | calls: 300 | API errors: 0 | blocked by API input filter: 0
 
