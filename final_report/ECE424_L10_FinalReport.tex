@@ -357,8 +357,8 @@ The midpoint pilot (eight manual Gemini website attempts) and its evidence remai
 Member & Technical contribution \\
 \midrule
 Nathan Choke & Began the foundations in the midpoint process: selected Gemini, ran the first eight-prompt Gemini pilot and recorded its prompts, replies, interrupted attempts and screenshots. Built the DRA prompt-injection bank (\path{prompts_full.csv}): designed its character-level obfuscation, the ten puzzle layouts, the five word-fragment hint styles and the five response openings, and checked that every puzzle decodes to the target. Produced the narrated video for the presentation that explains the attack. Wrote the local Ollama runner (\path{run_local_batch.py}), ran Qwen 3.5 9B with thinking off (300 calls) and on (50 calls), scored the Qwen runs and the Gemini run (scorer B), built the Gemini vs Qwen comparison and figure, assembled and formatted this report in ICLR format, and assembled the artifact package. \\
-Philip Guan & Wrote the defense wrapper (\path{gemini_defense.py}) and its offline check (\path{verify_defense.py}), reviewed the defense configuration (\path{defense_review.md}), and adjudicated the Qwen scoring disagreements. \\
-William Zhang & Drafted the scoring rubric, the 20 benign controls and the scoring tools; supplied the Gemini API key; wrote the Gemini API runner and scoring/merge scripts, ran the Gemini 3.6 Flash batch, and scored the Gemini run (scorer A). \\
+Philip Guan & Wrote the defense wrapper (\path{gemini_defense.py}) and its offline check (\path{verify_defense.py}), ran the defense on/off tests (\path{evidence/defense_tests}), reviewed the defense configuration (\path{defense_review.md}), and adjudicated the Qwen scoring disagreements. \\
+William Zhang & Drafted the scoring rubric, the 20 benign controls and the scoring tools; supplied the Gemini API key; wrote the Gemini API runner and scoring/merge scripts, ran the Gemini 3.6 Flash batch, scored the eight midpoint pilot attempts with Nathan, and scored the Gemini run (scorer A). \\
 \bottomrule
 \end{tabularx}
 
