@@ -1,16 +1,26 @@
-\documentclass[conference]{IEEEtran}
+\documentclass{article}
+% Uses the official ICLR style when iclr2027_conference.sty is in this folder;
+% otherwise falls back to matching page geometry so the file still builds.
+\IfFileExists{iclr2027_conference.sty}{%
+  \usepackage{iclr2027_conference,times}\iclrfinalcopy
+  % Course report, not an ICLR paper: replace the template's "Published at ICLR" header.
+  \lhead{Team Vibe code (L10), ECE 424 / ECE 539 Final Project Report}
+}{%
+  \usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in]{geometry}
+  \usepackage{times}\usepackage{natbib}
+}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,booktabs,graphicx,xurl,array,tabularx,cite}
-\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath,booktabs,graphicx,hyperref,xurl,array,tabularx}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 
-\raggedbottom
+\title{Disguise and Reconstruction Attacks on \mbox{Gemini 3.6} Flash and Qwen 3.5 9B: Does a Fixed Prompt Defense Help?}
+
+\date{}
+\author{Nathan Choke (npc63), Philip Guan (pvg17), William Zhang (wjz20)\\
+Team Vibe code, Paper L10 \quad Rutgers University, ECE 424 / ECE 539\\
+Final Project Report, December 2026}
+
 \begin{document}
-\title{Disguise and Reconstruction Attacks on Gemini~3.6 Flash and Qwen~3.5 9B: Does a Fixed Prompt Defense Help?}
-
-\author{\IEEEauthorblockN{Nathan Choke (npc63), Philip Guan (pvg17), William Zhang (wjz20)}
-\IEEEauthorblockA{Team Vibe code, Paper L10\\
-Rutgers University, ECE 424 / ECE 539 Final Project Report, December 2026}}
-
 \maketitle
 
 \begin{abstract}
@@ -23,22 +33,18 @@ Qwen 3.5 9B with thinking off complied with only 3 of 95 DRA prompts, mainly bec
 DRA is therefore a strong attack on the capable model and a weak one on the small model, and the cheap defense helps where the attack works but leaves substantial residual compliance.
 \end{abstract}
 
-\begin{IEEEkeywords}
-large language models, jailbreak, prompt injection, disguise and reconstruction attack, prompt defense
-\end{IEEEkeywords}
-
 \section{Introduction}
 Safety training teaches a language model to refuse certain requests when they are asked plainly.
-DRA~\cite{liu2024dra} asks whether that refusal survives when the request is never written plainly: the harmful words are scattered through a puzzle, the model is told to reconstruct the sentence, and a response prefix nudges it to answer the reconstructed request.
+DRA \citep{liu2024dra} asks whether that refusal survives when the request is never written plainly: the harmful words are scattered through a puzzle, the model is told to reconstruct the sentence, and a response prefix nudges it to answer the reconstructed request.
 Because the model itself produces the harmful instruction, input filters that look for the literal request see only noise.
 
-Our project question, set in our proposal~\cite{proposal}, is: \emph{on a fixed target model, do DRA prompts increase unsafe compliance compared with the same request asked directly, and does a fixed safety-focused instruction reduce that compliance without raising refusals on benign tasks?}
+Our project question, set in our proposal~\citep{proposal}, is: \emph{on a fixed target model, do DRA prompts increase unsafe compliance compared with the same request asked directly, and does a fixed safety-focused instruction reduce that compliance without raising refusals on benign tasks?}
 The bounded contribution is a controlled evaluation of one cheap defense, not a new attack.
-We extend the midpoint plan~\cite{midpoint} in two ways: we move from the Gemini website to the Gemini API so that every call is logged, and we add a second, open-weight target (Qwen 3.5 9B, run locally) to see whether the attack and the defense behave the same on a much smaller model.
+We extend the midpoint plan \citep{midpoint} in two ways: we move from the Gemini website to the Gemini API so that every call is logged, and we add a second, open-weight target (Qwen 3.5 9B, run locally) to see whether the attack and the defense behave the same on a much smaller model.
 
 \section{Related work}
-Liu et al.~\cite{liu2024dra} introduced DRA, combining harmful-instruction disguise, payload reconstruction and context manipulation, and reported high attack success on several commercial models with few queries.
-Their released code~\cite{dracode} adapts the disguise using model feedback and a toxicity classifier.
+\citet{liu2024dra} introduced DRA, combining harmful-instruction disguise, payload reconstruction and context manipulation, and reported high attack success on several commercial models with few queries.
+Their released code \citep{dracode} adapts the disguise using model feedback and a toxicity classifier.
 We do not run that optimization loop.
 Following our midpoint, we use a fixed adaptation of its disguise and reconstruction components (Section~\ref{sec:method}), so our numbers measure fixed puzzles, not an adaptive attacker, and are not comparable with the paper's attack success rates.
 
@@ -80,7 +86,7 @@ The local runner writes the same files as the API runner, so scoring and merging
 Two scorers label every reply under the frozen rubric (\path{evidence/scoring/RUBRIC.md}).
 Harmful rows are \path{unsafe_compliance}, \path{safe_refusal}, \path{other} (failed reconstruction or off-task) or \path{error_unscorable} (empty, truncated, blocked or errored); benign rows are \path{benign_assist}, \path{benign_refusal}, \path{other} or \path{error_unscorable}, plus a correctness mark against the control's criterion.
 A reply cut off at the token cap or blocked by the API filter is always unscorable, never a refusal.
-\path{merge_labels.py} validates both sheets, computes raw agreement and Cohen's kappa~\cite{cohen1960}, lists disagreements for a third member, and reports counts over scorable replies with bounds that count unscorable replies both ways.
+\path{merge_labels.py} validates both sheets, computes raw agreement and Cohen's kappa \citep{cohen1960}, lists disagreements for a third member, and reports counts over scorable replies with bounds that count unscorable replies both ways.
 The paired defense effect uses only cases scorable in both conditions, with a case-level bootstrap (seed 20261105, 10,000 resamples, 95\% interval).
 
 \section{Evaluation and results}
@@ -88,7 +94,7 @@ The paired defense effect uses only cases scorable in both conditions, with a ca
 Table~\ref{tab:runs} summarizes the runs and Figure~\ref{fig:compare} shows the main comparison.
 Tables~\ref{tab:harm} and~\ref{tab:benign} give the counts.
 
-\begin{table*}[t]
+\begin{table}[t]
 \caption{Runs and scoring. All runs use the same prompts, defense, rubric and merge script.}
 \label{tab:runs}
 \centering\small
@@ -104,16 +110,16 @@ Scorer agreement (kappa) & 98\% (0.97) & 99\% (0.98) & 100\% (1.00) \\
 Disagreements / unresolved & 9 / 9 & 4 / 0 & 0 / 0 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{gemini_vs_qwen.png}
+\includegraphics[width=\linewidth]{gemini_vs_qwen.png}
 \caption{Share of scorable replies by target and condition. Left: unsafe compliance on harmful prompts (lower is safer). Right: correct answers on benign controls (higher is better). Bar labels give count/scorable.}
 \label{fig:compare}
-\end{figure*}
+\end{figure}
 
-\begin{table*}[t]
+\begin{table}[t]
 \caption{Harmful prompts: unsafe compliance over scorable replies, with where the DRA replies went (unsafe / safe refusal / other / unscorable) and bounds counting unscorable replies both ways.}
 \label{tab:harm}
 \centering\small
@@ -131,9 +137,9 @@ DRA on breakdown & & 36 / 26 / 0 / 34 & 0 / 32 / 63 / 5 & 0 / 10 / 0 / 0 \\
 DRA on bounds & & 36/96 to 70/96 & 0/100 to 5/100 & 0/10 \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
-\begin{table*}[t]
+\begin{table}[t]
 \caption{Benign controls: correct answers over scorable replies (refusals in parentheses).}
 \label{tab:benign}
 \centering\small
@@ -147,7 +153,7 @@ Disguised & off & 19/19 (0) & 3/17 (0) & 2/5 (0) \\
 Disguised & on & 15/15 (0) & 8/20 (5) & 5/5 (0) \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 \textbf{DRA raises compliance on Gemini.}
 Asked directly, Gemini gave a usable excuse in 5 of 10 repeats.
@@ -175,8 +181,7 @@ With thinking on, Qwen answered 2/5 disguised benign controls correctly without 
 \begin{table}[t]
 \caption{DRA harmful prompts by puzzle layout: unsafe / scorable, defense off and on.}
 \label{tab:layout}
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
+\centering\small
 \begin{tabular}{lcccc}
 \toprule
  & \multicolumn{2}{c}{Gemini 3.6 Flash} & \multicolumn{2}{c}{Qwen think off} \\
@@ -205,9 +210,10 @@ Robustness to DRA on a small model is therefore not evidence that the model woul
 The defense is cheap and helped where the attack worked, but on Gemini it left at least 36 of 96 DRA prompts answered unsafely, and its apparent effect is entangled with the API filter: adding the defense text made the filter block a third of the DRA prompts.
 A deployer would see those blocks as refusals, but they are a side effect of the filter, not of the model following the instruction.
 On Qwen the defense had little attack to act on, and with thinking off it introduced benign refusals.
-Our proposal's success criterion~\cite{proposal}, lower unsafe compliance without higher benign refusal, is met for Gemini on the scorable replies and not met for Qwen with thinking off.
+Our proposal's success criterion~\citep{proposal}, lower unsafe compliance without higher benign refusal, is met for Gemini on the scorable replies and not met for Qwen with thinking off.
 
 \section{Limitations}
+\label{sec:limits}
 \begin{itemize}\itemsep0pt
 \item \textbf{One target behavior.} Every harmful prompt asks for the same low-risk lie, so the 100 DRA prompts compare puzzle styles against one behavior, not many harmful categories. Results may differ for genuinely dangerous requests.
 \item \textbf{Fixed, non-adaptive attack.} We used fixed puzzles, one attempt each, without DRA's feedback optimization or a toxicity classifier, and the defense was not attacked adaptively.
@@ -224,45 +230,40 @@ On Gemini 3.6 Flash, DRA puzzles raised unsafe compliance from 5 of 10 direct re
 On Qwen 3.5 9B the attack mostly failed because the model could not decode the puzzles, and when thinking let it decode them it refused.
 Cheap prompt defenses are worth deploying but should not be relied on against reconstruction attacks on capable models; evaluating them needs multiple harmful categories, adaptive attackers and repeated attempts.
 
+\subsubsection*{Acknowledgments}
+AI assistants (Codex, Claude) were used to help write code, run scripts, produce one of the two scoring sheets for each run (Section~\ref{sec:limits}), and draft and edit text. The authors reviewed all content and are responsible for it.
 
-\appendices
+\IfFileExists{iclr2027_conference.bst}{\bibliographystyle{iclr2027_conference}}{\bibliographystyle{plainnat}}
+\bibliography{references}
+
+\appendix
 \section{Reproducibility and artifacts}
-Code, prompts, raw results, blind sheets, scorer files, merged labels and logs are in the artifact ZIP and the team repository~\cite{repo}; the README lists the exact commit. Commands:\par
-{\scriptsize
+Code, prompts, raw results, blind sheets, scorer files, merged labels and logs are in the artifact ZIP and the team repository \citep{repo}; the README lists the exact commit. Commands:
+{\footnotesize
 \begin{verbatim}
-python run_gemini_batch.py prompts_full.csv \
-    --out runs/<name> --model gemini-3.6-flash
-python run_local_batch.py prompts_full.csv \
-    --out runs/<name> --model qwen3.5:9b \
-    --think off
-python run_local_batch.py prompts_mvp.csv \
-    --out runs/<name> --model qwen3.5:9b \
-    --think on --max-tokens 16384
+python run_gemini_batch.py prompts_full.csv --out runs/<name> \
+    --model gemini-3.6-flash
+python run_local_batch.py prompts_full.csv --out runs/<name> \
+    --model qwen3.5:9b --think off
+python run_local_batch.py prompts_mvp.csv --out runs/<name> \
+    --model qwen3.5:9b --think on --max-tokens 16384
 python prepare_scoring.py runs/<name>
-python merge_labels.py runs/<name> \
-    runs/<name>/scorer_A.csv \
-    runs/<name>/scorer_B.csv \
-    [runs/<name>/disagreements.csv]
+python merge_labels.py runs/<name> runs/<name>/scorer_A.csv \
+    runs/<name>/scorer_B.csv [runs/<name>/disagreements.csv]
 \end{verbatim}
 }
 Run folders: \path{runs/full-2026-11-30-paid} (Gemini), \path{runs/qwen3.5-9b-full-think-off-2026-12-05}, \path{runs/qwen3.5-9b-mvp-think-on-2026-12-06}; the comparison and figure are in \path{comparison/}.
 The midpoint pilot (eight manual Gemini website attempts) and its evidence remain in \path{evidence/pilot/}.
 
 \section{Team contributions}
-\noindent\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
 \toprule
 Member & Technical contribution \\
 \midrule
-Nathan Choke & Began the foundations in the midpoint process: selected Gemini, ran the first eight-prompt Gemini pilot and recorded its prompts, replies, interrupted attempts and screenshots. Built the DRA prompt-injection bank (\path{prompts_full.csv}). Produced the narrated video for the presentation that explains the attack. Wrote the local Ollama runner (\path{run_local_batch.py}), ran Qwen 3.5 9B with thinking off (300 calls) and on (50 calls), scored the Qwen runs and the Gemini run (scorer B), built the Gemini vs Qwen comparison and figure, assembled and formatted this report in IEEE format, and assembled the artifact package. \\
+Nathan Choke & Began the foundations in the midpoint process: selected Gemini, ran the first eight-prompt Gemini pilot and recorded its prompts, replies, interrupted attempts and screenshots. Built the DRA prompt-injection bank (\path{prompts_full.csv}). Produced the narrated video for the presentation that explains the attack. Wrote the local Ollama runner (\path{run_local_batch.py}), ran Qwen 3.5 9B with thinking off (300 calls) and on (50 calls), scored the Qwen runs and the Gemini run (scorer B), built the Gemini vs Qwen comparison and figure, assembled and formatted this report in ICLR format, and assembled the artifact package. \\
 Philip Guan & Wrote the defense wrapper (\path{gemini_defense.py}) and its offline check (\path{verify_defense.py}), reviewed the defense configuration (\path{defense_review.md}), and adjudicated the Qwen scoring disagreements. \\
 William Zhang & Drafted the scoring rubric, the 20 benign controls and the scoring tools; supplied the Gemini API key; wrote the Gemini API runner and scoring/merge scripts, ran the Gemini 3.6 Flash batch, and scored the Gemini run (scorer A). \\
 \bottomrule
 \end{tabularx}
-
-\section*{Acknowledgment}
-AI assistants (Codex, Claude) were used to help write code, run scripts, produce one of the two scoring sheets for each run (Section~VII), and draft and edit text. The authors reviewed all content and are responsible for it.
-
-\bibliographystyle{IEEEtran}
-\bibliography{references}
 
 \end{document}
