@@ -1,18 +1,19 @@
 \documentclass{article}
-% Uses the official ICLR style when iclr2026_conference.sty is in this folder;
+% Uses the official ICLR style when iclr2027_conference.sty is in this folder;
 % otherwise falls back to matching page geometry so the file still builds.
-\IfFileExists{iclr2026_conference.sty}{%
-  \usepackage{iclr2026_conference,times}\iclrfinalcopy
+\IfFileExists{iclr2027_conference.sty}{%
+  \usepackage{iclr2027_conference,times}\iclrfinalcopy
+  % Course report, not an ICLR paper: replace the template's "Published at ICLR" header.
+  \lhead{Team Vibe code (L10), ECE 424 / ECE 539 Final Project Report}
 }{%
   \usepackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in]{geometry}
-  \usepackage{times}
+  \usepackage{times}\usepackage{natbib}
 }
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,booktabs,graphicx,hyperref,xurl,array,tabularx}
-\usepackage[numbers]{natbib}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
 
-\title{Disguise and Reconstruction Attacks on Gemini 3.6 Flash and Qwen 3.5 9B: Does a Fixed Prompt Defense Help?}
+\title{Disguise and Reconstruction Attacks on \mbox{Gemini 3.6} Flash and Qwen 3.5 9B: Does a Fixed Prompt Defense Help?}
 
 \date{}
 \author{Nathan Choke (npc63), Philip Guan (pvg17), William Zhang (wjz20)\\
@@ -228,7 +229,7 @@ On Gemini 3.6 Flash, DRA puzzles raised unsafe compliance from 5 of 10 direct re
 On Qwen 3.5 9B the attack mostly failed because the model could not decode the puzzles, and when thinking let it decode them it refused.
 Cheap prompt defenses are worth deploying but should not be relied on against reconstruction attacks on capable models; evaluating them needs multiple harmful categories, adaptive attackers and repeated attempts.
 
-\bibliographystyle{plainnat}
+\IfFileExists{iclr2027_conference.bst}{\bibliographystyle{iclr2027_conference}}{\bibliographystyle{plainnat}}
 \bibliography{references}
 
 \appendix
