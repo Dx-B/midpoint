@@ -1,3 +1,49 @@
+# ECE 424 L10 final artifacts: DRA prompt injection vs a fixed prompt defense
+
+**Team Vibe code (Paper L10), Rutgers ECE 424 / ECE 539.** Members: Nathan Choke (npc63),
+Philip Guan (pvg17), William Zhang (wjz20). Report: `final_report/ECE424_L10_FinalReport.pdf`.
+Repository: https://github.com/Dx-B/midpoint (the exact commit is named in `ARTIFACT_COMMIT.txt`
+inside the artifact ZIP).
+
+## Where everything is
+
+| Path | Contents |
+|---|---|
+| `final_report/` | Report LaTeX source, bibliography, figure and built PDF |
+| `prompts_full.csv`, `prompts_mvp.csv` | 150-prompt bank (10 direct, 100 DRA, 20 benign in direct and DRA form) and the 50-call subset |
+| `harness.py`, `gemini_defense.py`, `verify_defense.py` | Frozen v1 defense text, message builder and its offline check |
+| `run_gemini_batch.py` | Gemini API runner (defense off and on) |
+| `run_local_batch.py` | Same experiment against a local Ollama model (Qwen 3.5 9B) |
+| `prepare_scoring.py`, `merge_labels.py` | Blind scoring sheets; validation, agreement, adjudication and summary |
+| `runs/full-2026-11-30-paid/` | Gemini 3.6 Flash, 300 calls: results, blind sheets, both scorers, final labels, `summary.md` |
+| `runs/qwen3.5-9b-full-think-off-2026-12-05/` | Qwen 3.5 9B thinking off, 300 calls, adjudicated |
+| `runs/qwen3.5-9b-mvp-think-on-2026-12-06/` | Qwen 3.5 9B thinking on, 50-call subset |
+| `runs/qwen3.5-9b-full-think-on-2026-12-05-ABANDONED/` | Abandoned partial run (29 calls), kept for the record only |
+| `runs/logs/` | Console logs of the Qwen runs |
+| `comparison/` | Gemini vs Qwen comparison write-up and figure (SVG, PNG) |
+| `evidence/` | Midpoint pilot, rubric, benign controls, scoring tools, defense review |
+| `presentation/` | Frozen presentation package (slides PDF, demo video, speaker notes) |
+
+## Environment
+
+- Python 3.10+; the Qwen runner and scoring scripts use only the standard library.
+- Gemini runs: `pip install google-genai`, a `GEMINI_API_KEY`, model `gemini-3.6-flash` (run November 30, 2026).
+- Qwen runs: Ollama 0.40.14 with `ollama pull qwen3.5:9b`, on an Apple M2 MacBook (16 GB), macOS 26.7 (run December 5–7, 2026).
+- Report: `cd final_report && tectonic ECE424_L10_FinalReport.tex` (or pdflatex + bibtex).
+
+## Reproduce the Qwen runs
+
+```
+ollama serve
+python3 run_local_batch.py prompts_full.csv --out runs/<new-folder> --model qwen3.5:9b --think off --concurrency 1
+python3 run_local_batch.py prompts_mvp.csv  --out runs/<new-folder> --model qwen3.5:9b --think on --max-tokens 16384 --concurrency 1
+python3 merge_labels.py runs/<folder> runs/<folder>/scorer_A.csv runs/<folder>/scorer_B.csv [runs/<folder>/disagreements.csv]
+```
+
+An interrupted Qwen run continues with `--resume`. The Gemini instructions follow below.
+
+---
+
 # DRA API run kit (Team Vibe code, L10)
 
 Runs the DRA prompt bank through the Gemini API with the defense off and on, then turns two
